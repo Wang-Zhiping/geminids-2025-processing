@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+# data never goes into the repo
+out/
+cache/
+*.NEF
+*.ARW
+*.npy
+*.tif
+*.fits
+# local only (not published)
+landscape/

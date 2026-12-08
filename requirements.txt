@@ -1,0 +1,14 @@
+# core pipeline
+numpy<2
+scipy
+opencv-python-headless>=4.8,<4.11
+rawpy>=0.19
+tifffile
+pillow
+exifread
+bottleneck
+astroalign
+colour-demosaicing
+# H-alpha survey comparison (research/halpha_compare)
+astropy<7
+astropy-healpix
