@@ -1,9 +1,11 @@
+**English** · [中文](zh/matting.md)
+
 # Cutting out the mountains, and how to let an agent do it
 
 [← Home](index.md)
 
 Two things: how the mountains are separated from the sky of the landscape photo, and how to hand that job to an AI agent
-(Claude Code here) instead of tracing the ridge by hand in Photoshop. Scripts are in `landscape/`.
+instead of tracing the ridge by hand in Photoshop. Scripts are in `landscape/`.
 
 ## 1. The problem
 
@@ -48,7 +50,7 @@ of the outermost band is the darker of "ground" and "new sky", so a trace of the
 
 ## 3. Joining two mountain stacks
 
-One composite joins two stacks that face different directions (`landscape/nikon_two_ground_merge.py`): the front one covers
+One composite joins two mountain stacks (`landscape/nikon_two_ground_merge.py`): the front one covers
 the back one. Here the white edge has another origin: the front mountain carries the sky of **its own photo**, which shows as a
 bright band on the snow behind it. The front mask is therefore pulled in further where it covers the back mountain (17 px)
 than where it meets the sky (3 px).
@@ -84,8 +86,7 @@ helps far more than saying how to fix it; let the agent find the cause in the en
 **6. Look at the result yourself, at 100 %.** The agent's own check found no rim on the meteor layers; the remaining problem
 — a dark sleeve around each meteor in the *sky* layer — was only found after the author said the meteors still looked unclean.
 
-**7. Make it state what it did not achieve.** For example: the joined mountains are not a real panorama; about 500 px of sky
-in the valley is synthetic; the mountain names depend on an assumed location and were not verified.
+**7. Make it state what it did not achieve.** For example: about 500 px of sky in the valley is synthetic; the mountain names depend on an assumed location and were not verified.
 
 ## 5. Limits
 

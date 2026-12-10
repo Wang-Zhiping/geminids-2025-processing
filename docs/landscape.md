@@ -1,3 +1,5 @@
+**English** · [中文](zh/landscape.md)
+
 # Landscape and compositing
 
 [← Home](index.md) · [Sky pipeline](pipeline.md) · [Meteors](meteors.md)
@@ -103,8 +105,8 @@ data.
 
 ## 7. Limits
 
-- Sky and mountains of the Sony picture are from different hours of the same night. In the Nikon picture two mountain
-  stacks facing different directions are joined; it is not a real panorama, and about 500 px of sky in the valley is filled
-  with star texture borrowed from higher up.
+- Sky and mountains of the Sony picture are from different hours of the same night. In the Nikon picture the landscape is
+  processed: two mountain stacks are joined, and about 500 px of sky in the valley is filled with star texture borrowed
+  from higher up.
 - The cut-out relies on a smooth sky; clouds or branches against the sky break it.
 - The mask is computed at quarter resolution; the edge is accurate to about 4 px.

@@ -1,3 +1,5 @@
+**English** · [中文](zh/summary.md)
+
 # Summary in numbers
 
 [← Home](index.md) · [Sky pipeline](pipeline.md) · [Meteors](meteors.md) · [Landscape and compositing](landscape.md)
@@ -62,12 +64,12 @@ The two camera clocks differ by 3508 s (found from meteors seen by both).
 No dark frames, no flat frames and no calibration target were used: hot pixels, vignetting and lens distortion all come
 from the light frames themselves ([how](pipeline.md)).
 
-## What is and is not real
+## What kind of picture this is
 
 - All light in the picture was recorded that night from the same tripod position with these two cameras.
-- It is a composite: the sky, the two mountain stacks and the meteors are from **different times of the night**. The two
-  mountain stacks face different directions and are not a real panorama. About 500 px of sky inside the valley is filled
-  with star texture borrowed from higher up.
+- It is a composite: the sky, the two mountain stacks and the meteors are from **different times of the night**. The landscape
+  is processed (stacked, cut out, joined); about 500 px of sky inside the valley is filled with star texture borrowed from
+  higher up.
 - The meteors are a whole night's worth, shown together.
 - The processing code was written with an AI coding agent and checked on 100 % crops; the photographs, the choice of what
   to show and the final colour grading in Photoshop are the author's.

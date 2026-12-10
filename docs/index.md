@@ -1,3 +1,5 @@
+**English** · [中文](zh/index.md)
+
 # Geminids 2025: sky, meteors and mountains
 
 Night of 13/14 December 2025, two cameras on fixed tripods. From RAW frames to the final layered Photoshop file,
@@ -5,8 +7,8 @@ everything is processed in Python. **Photoshop is only opened at the very end.**
 
 ![Nikon view](images/11_final_nikon.jpg)
 
-*Nikon view: 77 meteors over two mountain stacks taken by the Nikon itself. The two stacks face different directions;
-joined together they are not a real panorama.*
+*Nikon view: 77 meteors over mountains taken by the Nikon itself. Sky, meteors and landscape were processed separately
+and composited.*
 
 ## Read
 
@@ -20,6 +22,8 @@ joined together they are not a real panorama.*
 | **[Layered output](layers.md)** | what the delivered PSD contains; Photoshop only at the very end |
 
 Code: [github.com/Wang-Zhiping/geminids-2025-processing](https://github.com/Wang-Zhiping/geminids-2025-processing)
+
+For AI agents: [AGENTS.md](https://github.com/Wang-Zhiping/geminids-2025-processing/blob/main/AGENTS.md) — how to apply this pipeline to another shoot.
 
 ## Honest notes
 

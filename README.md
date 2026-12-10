@@ -9,12 +9,12 @@ Everything is done in **32-bit float, linear data**, with one common stretch at 
 - **Camera 2**: Sony A7C II, 16 mm at f/2.8, ISO 3200, 15 s frames — wider view; its meteors are projected into the Nikon picture
 - This repository holds **code and small comparison images only**, no raw data.
 
-Website: <https://wang-zhiping.github.io/geminids-2025-processing/> · 中文说明: [README_zh.md](README_zh.md)
+Website: <https://wang-zhiping.github.io/geminids-2025-processing/> ([中文版](https://wang-zhiping.github.io/geminids-2025-processing/zh/)) · 中文说明: [README_zh.md](README_zh.md)
 
 ![Nikon view, 77 meteors](docs/images/11_final_nikon.jpg)
 
-*Nikon view: 77 meteors over two mountain stacks taken by the Nikon itself. The two stacks face different directions;
-joined together they are not a real panorama.*
+*Nikon view: 77 meteors over mountains taken by the Nikon itself. Sky, meteors and landscape were processed separately
+and composited.*
 
 > Paths in the code are written as `/data/meteor_work` (work data) and `/data/raw` (RAW frames), or as an external-disk
 > mount point in `landscape/`. Change them to your own.
@@ -68,6 +68,8 @@ ground frames ─► stack ─► cut out the mountains ─► composite ──�
 More comparison images and the reasoning behind each step are in [README_zh.md](README_zh.md) (Chinese) and
 [docs/BASELINE_en.md](docs/BASELINE_en.md).
 
+**For AI agents:** start with [AGENTS.md](AGENTS.md) — how to apply this pipeline to another shoot.
+
 ## Write-ups (also on the website)
 
 - [Summary in numbers](docs/summary.md): cameras, settings, total exposure time
@@ -81,9 +83,9 @@ More comparison images and the reasoning behind each step are in [README_zh.md](
 
 - The colour grading of the sky was first done by hand in Photoshop. `landscape/ps_adjust_fit.py` measures those curves and
   the scripts apply them, so a re-run needs no Photoshop — but the look was decided by a person, not by an algorithm.
-- In the Nikon composite, about 500 px of sky inside the valley is filled with star texture borrowed from higher up, and the
-  two mountain stacks face different directions: it is not a real panorama.
-- Much of the landscape and layer code was written with an AI coding agent (Claude Code), checked on 100 % crops.
+- The landscape of the Nikon composite is processed: stacked, cut out and joined, and about 500 px of sky inside the valley
+  is filled with star texture borrowed from higher up.
+- Much of the landscape and layer code was written with an AI coding agent, checked on 100 % crops.
 
 ## Data sources
 

@@ -1,3 +1,5 @@
+**English** · [中文](zh/layers.md)
+
 # Layered output: Photoshop only at the end
 
 [← Home](index.md)

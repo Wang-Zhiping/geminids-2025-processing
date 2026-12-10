@@ -1,3 +1,5 @@
+**English** · [中文](zh/meteors.md)
+
 # Meteors: finding them, cutting them out, making them look right
 
 [← Home](index.md) · [Sky pipeline](pipeline.md) · [Landscape and compositing](landscape.md)
@@ -15,9 +17,82 @@ The sky stack rejects meteors on purpose. They come back as a separate layer on 
    The circle must pass within 3° of it, and the radiant must not lie between the two ends of the streak.
 3. **Same-track test**: if the frames ±1, ±2 show a bright line on the same great circle (normals within 1°), it is a
    satellite or an aircraft — those continue from frame to frame; a meteor does not.
-4. **kNN classifier** on 12 features (radiant offset, length, signal-to-noise, brightness variation along the streak,
-   width, how concentrated it is, breaks, shape of the ends, …).
+4. **kNN classifier** on 12 features (details below).
 5. **Manual review** on a tick-box page showing frame and difference side by side: 77 of 88 new candidates confirmed.
+
+Steps 1–4 only produce **candidates**. Which of them go into the picture is decided by a person.
+
+### The kNN classifier
+
+`research/meteor_review/features.py`, `knn.py`. The detector produced **891 candidates** in the two cameras. 113 of them
+already had a label from an earlier manual pass: 63 meteors, 50 not meteors (aircraft, satellites, edges). Those 113 are
+the whole training set; there is no neural network and nothing is trained in the usual sense.
+
+For a new candidate, the classifier looks up its **5 nearest labelled candidates** in a space of 12 measured features and
+returns the share of meteors among them, weighted by 1/distance. Features are standardised; three of them count more
+because they are physically decisive (weights in brackets):
+
+| Feature | Meaning |
+|---|---|
+| radiant miss (×3) | how far the extended track passes from the radiant |
+| same track in a neighbouring frame (×2) | an aircraft or satellite continues, a meteor does not |
+| seen by the other camera at the same time (×2) | a real event in the sky, not a sensor artefact |
+| radiant between the two ends | a meteor cannot cross its own radiant |
+| distance from the radiant, angular length | meteors near the radiant are short |
+| signal-to-noise, width | |
+| brightness variation along the track, position of the peak | a meteor brightens and fades; a satellite is uniform |
+| gaps, shape of the ends | aircraft lights blink; meteors taper |
+
+![kNN: every candidate](images/20_knn.png)
+
+*Left: each dot is a candidate. Blue = labelled meteor, orange cross = labelled non-meteor, grey = not yet labelled.
+Labelled meteors sit at a small radiant miss and a high score. Right: the 12 features projected onto their two main axes;
+the unlabelled candidates are coloured by their score. Green rings: the 77 candidates a person later confirmed as
+meteors on the review page; red squares: the 11 that were rejected there. All 88 lie in the corner the two tests select;
+the rejected ones cannot be told apart from the confirmed ones by these features, which is why a person looks at them.*
+
+Measured by leaving each labelled candidate out in turn:
+
+| | precision | recall |
+|---|---|---|
+| kNN alone (score ≥ 0.5) | 0.84 | 0.90 |
+| radiant rule alone (miss < 2.5°, radiant not between the ends, no same track next door) | 0.95 | 0.89 |
+
+Neither is good enough alone, and they fail on different cases, so a candidate must pass **both**. Of the 778 unlabelled
+candidates, 195 had a kNN score ≥ 0.5, 89 passed the radiant rule, and **88 passed both** — these 88 went to the review
+page below.
+
+Why kNN and not something bigger: there are only about a hundred labelled examples. A method that just compares with the
+nearest known cases cannot overfit them, and its answer can be explained by showing those five neighbours.
+
+### How the meteors were selected
+
+The code never decides alone that something is a meteor. It builds a review page (`research/meteor_review/sheet.py`), a
+plain HTML file opened in the browser:
+
+![the review page](images/19_review_page.jpg)
+
+- One card per candidate. **Left: the frame itself. Right: the frame minus its neighbours**, where stars cancel and only
+  new light is left. A real meteor is a clean line in both; an aircraft shows dots or a double line, a satellite has a
+  uniform brightness and no taper, a cloud edge is fuzzy.
+- Under each card: frame name, time, camera, how far the track misses the radiant (degrees), and the classifier score.
+- Every card has a tick box, ticked by default. Un-tick what is not a meteor. Cards the program itself was unsure about
+  are outlined with a dashed yellow frame and start un-ticked.
+- "Done" writes the list of accepted frames as text, which goes back into the pipeline.
+
+In this run: 88 new candidates, 10 flagged as unsure, **77 confirmed** by eye.
+
+After that, three further selections, each by a stated rule rather than by taste:
+
+1. **Shower members only.** Two frames whose track pointed away from the radiant were dropped as sporadic meteors.
+2. **No duplicates.** A meteor recorded by both cameras, or by overlapping frames, is kept once: same direction within 4°,
+   less than 70 px apart across the track, overlapping by more than 30 % along it. Near-parallel meteors closer than 160 px
+   to an existing one were also left out, because they read as a double image.
+3. **Inside the frame and above the mountains.** A meteor is used only if most of its light falls on sky, not behind the
+   ridge.
+
+For the picture shown on this site: 89 additional meteors fell inside the Nikon view, 48 were already there, 9 were too
+close to an existing one, 32 were added — 77 in total.
 
 Cross-check with MetDetPy (open-source YOLOv5 detector, called but not included):
 
