@@ -1,5 +1,6 @@
 # layers saved by compose_v3.py (FINAL=1) -> jpg, 16-bit tif, 32-bit tif and a layered 16-bit PSD
 import sys, numpy as np, cv2, tifffile
+from f32tiff import w32, r32
 from pytoshop.user import nested_layers as nl
 from pytoshop import enums
 IN, OUT = sys.argv[1], sys.argv[2]
@@ -7,7 +8,7 @@ ld = lambda n: np.load(IN + "_L_" + n + ".npy")
 comp = ld("comp"); H, W = comp.shape[:2]; u16 = lambda x: (np.clip(x, 0, 1) * 65535 + .5).astype(np.uint16)
 cv2.imwrite(OUT + ".jpg", (comp * 255 + .5).astype(np.uint8)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 95])
 tifffile.imwrite(OUT + "_16bit_PS版.tif", u16(comp), photometric="rgb", compression="zlib")
-tifffile.imwrite(OUT + "_32bit完整版.tif", comp.astype(np.float32), photometric="rgb")
+w32(OUT + "_32bit完整版.tif", comp)
 def layer(name, rgb, alpha=None, visible=True):
     ch = {i: u16(rgb[..., i]) for i in range(3)}
     ch[-1] = u16(alpha) if alpha is not None else np.full((H, W), 65535, np.uint16)   # explicit alpha (pytoshop + numpy 2)

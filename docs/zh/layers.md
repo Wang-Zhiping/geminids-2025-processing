@@ -158,7 +158,10 @@ $$ v_\mathrm{lin} = \begin{cases} v / 12.92 & v \le 0.04045 \\ \left( (v + 0.055
 |---|---|---|
 | `pipeline/deliver_look.py`（天空的交付文件） | sRGB 解码后的值，大于 1 的保留 | 显示正确 |
 | `research/final_layers/layers_out.py`、`layers_by_camera.py`（加性的流星图层） | 按上式解码后的差值 | 显示正确 |
-| `landscape/make_psd.py`、`export_layers.py`、`export_split_layers.py`、`final_meteor_layers.py` | 面向显示的数值，**没有**解码 | 看起来发灰；在 Python 里叠回去是精确的（上面的式子对这些数值成立） |
+| `landscape/final_meteor_layers.py`（定稿） | 天空和合成图做 sRGB 解码；流星本体和柔光按上式存解码后的差值（`landscape/f32tiff.py`） | 显示正确；天空 + 本体 + 柔光在线性光下相加，与面向显示的和相差不超过 1.8 × 10⁻⁷（三个定稿都是） |
+| `landscape/make_psd.py`、`export_layers.py`、`export_split_layers.py`、`export_split_meteor_glow.py`、`add_meteor_glow.py`（较早的版本） | sRGB 解码，每层各自解码 | 每个文件单独看显示正确；图层相加只有在 16-bit 文件里才精确 |
+
+2026 年 12 月 11 日之前，`landscape/` 里的脚本把面向显示的数值未经解码直接写入，这些 32-bit 文件在 Photoshop 里发灰。定稿已用新文件名重写（`…_32bit_修正.tif`）；16-bit 文件和 PSD 一直不受影响。
 
 在 Photoshop 里工作，应该用 `landscape/` 这些脚本输出的 16-bit 文件和 PSD；它们的 32-bit 文件是各图层的数值副本。
 

@@ -158,7 +158,10 @@ For an additive layer $$d$$ over a base $$S$$ the decoded layer is $$\max\!\left
 |---|---|---|
 | `pipeline/deliver_look.py` (sky deliverables) | sRGB-decoded, values above 1 kept | shown as intended |
 | `research/final_layers/layers_out.py`, `layers_by_camera.py` (additive meteor layers) | decoded difference, as above | shown as intended |
-| `landscape/make_psd.py`, `export_layers.py`, `export_split_layers.py`, `final_meteor_layers.py` | display-referred values, **not** decoded | looks grey; exact for recombination in Python (the equations above hold for these values) |
+| `landscape/final_meteor_layers.py` (the final pictures) | sky and composite sRGB-decoded; meteor body and glow as decoded differences, as above (`landscape/f32tiff.py`) | shown as intended; sky + body + glow added in linear light equals the display-referred sum to 1.8 × 10⁻⁷ (all three finals) |
+| `landscape/make_psd.py`, `export_layers.py`, `export_split_layers.py`, `export_split_meteor_glow.py`, `add_meteor_glow.py` (earlier versions) | sRGB-decoded, each layer on its own | each file shown as intended; the layer sum is exact only in the 16-bit files |
+
+Until 11 December 2026 the `landscape/` scripts wrote the display-referred values undecoded, and those 32-bit files looked grey in Photoshop. The finals were rewritten under new names (`…_32bit_修正.tif`); the 16-bit files and the PSD were never affected.
 
 For work in Photoshop the 16-bit files and the PSD of the `landscape/` scripts are the ones to use; their 32-bit files are numerical copies of the layers.
 

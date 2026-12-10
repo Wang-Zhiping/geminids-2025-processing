@@ -3,6 +3,7 @@
 #   sky frame pictures: SKY_NOMET <= MID <= FULL ; part A = MID - SKY_NOMET, part B = FULL - MID.
 #   With T3NPZ + GLOWLAYER, MID is computed: FULL with the Linear-Dodge glow layer taken out under the PS top curve T3 (MID arg ignored).
 import sys, os, numpy as np, tifffile, cv2
+from f32tiff import w32, r32
 from pytoshop.user import nested_layers as nl
 from pytoshop import enums, image_data
 IN, OUT, fS, fM, fF, NA, NB = sys.argv[1:8]; rd = lambda p: tifffile.imread(p)[..., :3].astype(np.float32) / 65535; p = lambda n: os.path.join(OUT, n)
@@ -12,16 +13,16 @@ if len(sys.argv) > 8:
     Mi = np.interp(np.clip(np.interp(F, t3, kn) - g, 0, 1), kn, t3).astype(np.float32); del g
 else: Mi = rd(fM)
 Mi = np.clip(Mi, S, F); tot = F - S; r = np.where(tot > 1e-4, (F - Mi) / np.maximum(tot, 1e-4), 0).astype(np.float32); del S, F, Mi, tot   # share of part B
-met = tifffile.imread(p("图层2b_流星_黑底_线性减淡(添加)_32bit.tif")); H, W = met.shape[:2]
+met = r32(p("图层2b_流星_黑底_线性减淡(添加)_32bit.tif")); H, W = met.shape[:2]
 R = np.zeros_like(met); h, w = min(H, r.shape[0]), min(W, r.shape[1]); R[:h, :w] = r[:h, :w]; del r
 R[h:] = R[h - 1:h] if h < H else 0                                   # below the sky frame (extended canvas): same share as the last row
 B = met * R; A = met - B; del R
 u16 = lambda x: (np.clip(x, 0, 1) * 65535 + .5).astype(np.uint16)
 for n, x in ((NA, A), (NB, B)):
-    tifffile.imwrite(p(n + "_16bit.tif"), u16(x), photometric="rgb", compression="zlib"); tifffile.imwrite(p(n + "_32bit.tif"), x, photometric="rgb")
+    tifffile.imwrite(p(n + "_16bit.tif"), u16(x), photometric="rgb", compression="zlib"); w32(p(n + "_32bit.tif"), x)
     cv2.imwrite(p("预览_" + n + ".jpg"), cv2.resize((np.clip(x, 0, 1) * 255).astype(np.uint8)[..., ::-1], (W // 3, H // 3), interpolation=cv2.INTER_AREA))
     print(n, "max %.3f  px>0.01: %d" % (x.max(), int((x.max(2) > 0.01).sum())))
-ld = lambda n: np.load(IN + "_L_" + n + ".npy"); g = ld("ground"); a = ld("alpha"); comp = ld("comp"); sky = tifffile.imread(p("图层2a_天空_无流星_32bit.tif"))
+ld = lambda n: np.load(IN + "_L_" + n + ".npy"); g = ld("ground"); a = ld("alpha"); comp = ld("comp"); sky = r32(p("图层2a_天空_无流星_32bit.tif"))
 print("all layers vs final: max diff %.2e" % np.abs(a[..., None] * g + (1 - a[..., None]) * (sky + A + B) - comp).max())
 def layer(name, rgb, alpha=None, visible=True, mode=enums.BlendMode.normal):
     ch = {i: u16(rgb[..., i]) for i in range(3)}; ch[-1] = u16(alpha) if alpha is not None else np.full((H, W), 65535, np.uint16)

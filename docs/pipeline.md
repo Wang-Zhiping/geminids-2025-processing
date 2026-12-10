@@ -764,7 +764,7 @@ what the eye sees: all stars look blue.
 - Chromatic aberration of the lens: blue is focused less sharply than green. Star PSF σ: R 1.12 px, G 0.97 px, **B 1.56 px**.
   Only 43 % of the blue light is within 2 px of the centre, against 86 % for green.
 - The colour calibration of step 11 used a 7×7 px aperture, which misses blue's wide wing. Measured with a large aperture,
-  the median star was still B/G 1.21, R/G 1.13.
+  the median star was still B/G 1.21, R/G 1.13 (value in `star_ca_fix.py`; the baseline log of View 1 records 1.23 and 1.12).
 
 The PSF widths are the σ of a Gaussian per channel, $$\sigma_R, \sigma_G, \sigma_B$$, over the stars of the stack; they enter
 the code as constants (`--psf 1.12 0.97 1.56`). The script that measured them is not part of `pipeline/`, so the fitting

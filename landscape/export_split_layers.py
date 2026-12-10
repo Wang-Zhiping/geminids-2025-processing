@@ -1,6 +1,7 @@
 # sky (no meteors) and meteors as separate layers on the final canvas, + layered PSD.  sky_no_meteors + meteors (Linear Dodge) = final sky layer, exactly.
 # usage: export_split_layers.py IN_PREFIX NOMET_PREFIX OUT_DIR METEORLAYER [METEORLAYER...]   (meteor layers in the sky frame, top-left aligned)
 import sys, os, numpy as np, tifffile, cv2
+from f32tiff import w32, r32
 from pytoshop.user import nested_layers as nl
 from pytoshop import enums, image_data
 IN, NM, OUT = sys.argv[1:4]; ld = lambda p, n: np.load(p + "_L_" + n + ".npy")
@@ -10,8 +11,8 @@ for f in sys.argv[4:]:
 mask = cv2.GaussianBlur(cv2.dilate(mask, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 2)[..., None]
 met = np.clip(old - ld(NM, "sky"), 0, None) * mask; sky = old - met; del mask
 u16 = lambda x: (np.clip(x, 0, 1) * 65535 + .5).astype(np.uint16); p = lambda n: os.path.join(OUT, n)
-tifffile.imwrite(p("图层2a_天空_无流星_16bit.tif"), u16(sky), photometric="rgb", compression="zlib"); tifffile.imwrite(p("图层2a_天空_无流星_32bit.tif"), sky, photometric="rgb")
-tifffile.imwrite(p("图层2b_流星_黑底_线性减淡(添加)_16bit.tif"), u16(met), photometric="rgb", compression="zlib"); tifffile.imwrite(p("图层2b_流星_黑底_线性减淡(添加)_32bit.tif"), met, photometric="rgb")
+tifffile.imwrite(p("图层2a_天空_无流星_16bit.tif"), u16(sky), photometric="rgb", compression="zlib"); w32(p("图层2a_天空_无流星_32bit.tif"), sky)
+tifffile.imwrite(p("图层2b_流星_黑底_线性减淡(添加)_16bit.tif"), u16(met), photometric="rgb", compression="zlib"); w32(p("图层2b_流星_黑底_线性减淡(添加)_32bit.tif"), met)
 g = ld(IN, "ground"); a = ld(IN, "alpha"); comp = ld(IN, "comp")
 chk = a[..., None] * g + (1 - a[..., None]) * (sky + met); print(OUT, "sky+meteors+ground vs final: max diff %.2e ; meteor px>0.01: %d ; meteor max %.3f" % (np.abs(chk - comp).max(), int((met.max(2) > 0.01).sum()), met.max())); del chk
 def layer(name, rgb, alpha=None, visible=True, mode=enums.BlendMode.normal):
