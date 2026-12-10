@@ -11,7 +11,10 @@ Everything is done in **32-bit float, linear data**, with one common stretch at 
 
 Website: <https://wang-zhiping.github.io/geminids-2025-processing/> · 中文说明: [README_zh.md](README_zh.md)
 
-![Sony wide view](docs/images/10_final_sony.jpg)
+![Nikon view, 77 meteors](docs/images/11_final_nikon.jpg)
+
+*Nikon view: 77 meteors over two mountain stacks taken by the Nikon itself. The two stacks face different directions;
+joined together they are not a real panorama.*
 
 > Paths in the code are written as `/data/meteor_work` (work data) and `/data/raw` (RAW frames), or as an external-disk
 > mount point in `landscape/`. Change them to your own.

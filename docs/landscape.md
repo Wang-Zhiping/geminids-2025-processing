@@ -6,8 +6,6 @@ How the mountains are stacked, cut out and joined to the sky, using the Sony pic
 about the look were made in code and which were left to Photoshop. Scripts are in `landscape/` and
 `pipeline/landscape_stack.py`.
 
-![Sony wide view](images/10_final_sony.jpg)
-
 ## 1. Stacking the ground
 
 `pipeline/landscape_stack.py`. The ground does not move on a fixed tripod, so **nothing is registered and nothing is

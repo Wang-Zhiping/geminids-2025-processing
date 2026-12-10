@@ -3,10 +3,6 @@
 Night of 13/14 December 2025, two cameras on fixed tripods. From RAW frames to the final layered Photoshop file,
 everything is processed in Python. **Photoshop is only opened at the very end.**
 
-![Sony wide view](images/10_final_sony.jpg)
-
-*Sony 16 mm wide view: sky (with Hα from a modified Nikon) + meteors + snow mountains.*
-
 ![Nikon view](images/11_final_nikon.jpg)
 
 *Nikon view: 77 meteors over two mountain stacks taken by the Nikon itself. The two stacks face different directions;
