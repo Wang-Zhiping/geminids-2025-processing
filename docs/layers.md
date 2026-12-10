@@ -52,5 +52,5 @@ The final curve works on each meteor's own peak:
 
 *For comparison: linear (A) and two gammas (B, C).*
 
-Scripts: `landscape/sony_meteor_brightness_variants.py`, `landscape/split_sky_meteors.py`, `landscape/sony_final_e3.py`,
+Scripts: `landscape/sony_meteor_brightness_variants.py`, `landscape/split_sky_meteors.py`, `landscape/final_meteor_layers.py`, `landscape/nikon_meteors_curve.py`,
 `landscape/export_split_layers.py`. The full commands are in `landscape/README.md` (Chinese).

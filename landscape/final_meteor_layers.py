@@ -1,17 +1,19 @@
-# Sony final with the designed meteor layers: sky without meteors (no dark band beside the old trails) + meteor body + glow + ground.
-# usage: sony_final_e3.py OUT_DIR BODY_32bit GLOW_32bit      (writes layer TIFFs, finals and a NEW layered PSD in OUT_DIR)
-import sys, os, glob, numpy as np, tifffile, cv2
+# Final with the designed meteor layers: sky without meteors (no dark band beside the old trails) + meteor body + glow + ground.
+# usage: final_meteor_layers.py OUT_DIR BODY GLOW PFX_OLD PFX_NOMET OLD_METEOR_LAYER [OLD_METEOR_LAYER...]
+#   PFX_OLD   = compose_v3 output with the old meteors in the sky,  PFX_NOMET = the same compose on the meteor-free sky
+#   writes layer TIFFs, finals and a NEW layered PSD in OUT_DIR (never into an existing PSD)
+import sys, os, numpy as np, tifffile, cv2
 from pytoshop.user import nested_layers as nl
 from pytoshop import enums, image_data
-OUT, fB, fG = sys.argv[1:4]; os.makedirs(OUT, exist_ok=True); p = lambda n: os.path.join(OUT, n)
-M = "/Volumes/My Passport/meteor_work/"; D = M + "output/大山合成_草稿/"; S = M + "output/索尼广角_尼康Hα混合/"
-old = np.load(D + "v8final_L_sky.npy"); new = np.load(D + "v8nomet3_L_sky.npy"); H, W = old.shape[:2]
+OUT, fB, fG, PO, PN = sys.argv[1:6]; os.makedirs(OUT, exist_ok=True); p = lambda n: os.path.join(OUT, n)
+old = np.load(PO + "_L_sky.npy"); new = np.load(PN + "_L_sky.npy"); H, W = old.shape[:2]
+def canvas(t):                                           # sky-frame picture -> canvas (top-left), cropped / padded
+    c = np.zeros((H, W) + t.shape[2:], np.float32); h, w = min(H, t.shape[0]), min(W, t.shape[1]); c[:h, :w] = t[:h, :w]; return c
 z = np.zeros((H, W), np.float32)
-for f in ("2.5_*16bit_PS版.tif", "2.6_*16bit_PS版.tif"):
-    t = tifffile.imread(glob.glob(S + f)[0])[..., :3].max(2).astype(np.float32) / 65535; z[:t.shape[0]] = np.maximum(z[:t.shape[0]], t[:, :W])
+for f in sys.argv[6:]: z = np.maximum(z, canvas(tifffile.imread(f)[..., :3].max(2).astype(np.float32) / 65535))
 m = cv2.GaussianBlur(cv2.dilate((z > 0.004).astype(np.uint8), np.ones((11, 11), np.uint8)).astype(np.float32), (0, 0), 3)[..., None]
 sky = old * (1 - m) + new * m; del old, new, m          # the finished sky everywhere, the meteor-free compose only where meteors were
-B = tifffile.imread(fB); G = tifffile.imread(fG); g = np.load(D + "v8final_L_ground.npy"); a = np.load(D + "v8final_L_alpha.npy")
+B = canvas(tifffile.imread(fB)); G = canvas(tifffile.imread(fG)); g = np.load(PO + "_L_ground.npy"); a = np.load(PO + "_L_alpha.npy")
 comp = np.clip(a[..., None] * g + (1 - a[..., None]) * (sky + B + G), 0, 1)
 u16 = lambda x: (np.clip(x, 0, 1) * 65535 + .5).astype(np.uint16)
 for n, x in (("图层1_天空_无流星", sky), ("图层2_流星本体_黑底_线性减淡", B), ("图层3_流星柔光_黑底_线性减淡", G)):

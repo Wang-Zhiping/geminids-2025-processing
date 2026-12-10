@@ -186,3 +186,18 @@ PFX="$D/nkA" $PY sky_segment_clean.py 3050
 - 原有 45 颗流星已经合并在 PS 的天空里，其中若有重复，这套流程去不掉。
 - PSD 只用 psd-tools 读回验证过图层，没有在 Photoshop 里打开过。
 - 第 1 步的中间文件放在 `W/临时目录备份_scratchpad/`，脚本搬过来后没有重新跑过一遍。
+
+### 7.7 定稿：流星按原始亮度设计曲线 + 逐颗清理 + 均匀柔光（E3）
+
+```bash
+# 无流星天空重做一遍（split_sky_meteors.py 现在在流星区域直接用原始天空层，不再留暗边），再合成成 *nomet3
+# 索尼：流星本体 / 柔光
+ONLY_D=1 CLEAN=1 GLOW=even TLO=0.08 TPOW=1.5 DTAG=E3b_干净_柔光均匀 $PY sony_meteor_brightness_variants.py build "$OUT1/流星原始亮度版本"
+$PY final_meteor_layers.py "$OUT1/定稿_E3_115颗" BODY_32bit.tif GLOW_32bit.tif "$D/v8final" "$D/v8nomet3" "$S/2.5_…16bit_PS版.tif" "$S/2.6_…16bit_PS版.tif"
+# 尼康：77 颗逐颗清理 + 同一条曲线（原有 45 颗按记录的轨迹线分开，新增 32 颗用原始小块）
+$PY nikon_meteors_curve.py "$W/nikon_meteors_E3"
+$PY final_meteor_layers.py "$OUT2/定稿_E3_77颗" "$W/nikon_meteors_E3_body_f32.tif" "$W/nikon_meteors_E3_glow_f32.tif" "$D/nk13_v5" "$D/nk13nomet3" \
+    "$O/6_流星层_尼康+索尼_16bit_PS版.tif" "$W/nikon_view2_extra_meteors_16bit.tif"
+```
+
+`final_meteor_layers.py` 只写新文件夹里的新 PSD，不会改已有的 PSD。
