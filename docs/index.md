@@ -12,7 +12,8 @@ joined together they are not a real panorama.*
 
 | Page | What it covers |
 |---|---|
-| **[The sky pipeline, step by step](pipeline.md)** | RAW development, hot pixels, vignetting from the night sky itself, the camera model, lens calibration from the stars, alignment, stacking, colour, background, Richardson–Lucy against blue star rings, Hα, star reduction |
+| **[Summary in numbers](summary.md)** | cameras and settings, how many frames, total exposure time, how many meteors |
+| **[The sky pipeline, step by step](pipeline.md)** | RAW development, hot pixels, vignetting from the night sky itself, the camera model, lens calibration from the stars, alignment, stacking, colour, background, Richardson–Lucy against blue star rings, star reduction |
 | **[Meteors](meteors.md)** | detection and review, how a meteor is cut out of its frame, the brightness curve, cleaning each trail, the glow — and what did not work |
 | **[Landscape and compositing](landscape.md)** | stacking the ground, cutting out the mountains, joining them to the sky (fading stars, horizon glow), tone of the mountains, what was left to Photoshop |
 | **[Cutting out the mountains, and how to let an agent do it](matting.md)** | the segmentation in detail, where white edges come from, and how to make an AI agent find and fix them itself |

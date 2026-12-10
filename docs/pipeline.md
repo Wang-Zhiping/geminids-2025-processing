@@ -20,9 +20,8 @@ Everything is 32-bit float and linear until the stretch at the very end.
 11. [Star colour calibration](#11-star-colour-calibration)
 12. [Background extraction](#12-background-extraction)
 13. [Blue rings around stars: Richardson–Lucy](#13-blue-rings-around-stars-richardsonlucy)
-14. [Hα from the modified camera](#14-hα-from-the-modified-camera)
-15. [Star reduction and the second background pass](#15-star-reduction-and-the-second-background-pass)
-16. [Stretch and export](#16-stretch-and-export)
+14. [Star reduction and the second background pass](#14-star-reduction-and-the-second-background-pass)
+15. [Stretch and export](#15-stretch-and-export)
 
 ---
 
@@ -30,19 +29,21 @@ Everything is 32-bit float and linear until the stretch at the very end.
 
 Two cameras on fixed tripods, no tracking mount:
 
-| | Sony A7C II | Nikon D600 (Hα-modified) |
+| | Nikon D600 (astro-modified) | Sony A7C II |
 |---|---|---|
-| Role | wide main view | red nebulae, narrower view |
-| Frames | 15 s, 16 mm f/2.8, continuous | continuous |
-| Stack used here | segment A, 22:51–01:34, 602 frames | View 2, 02:42–04:04 |
+| Lens and settings | 35 mm at f/1.8, ISO 1600, 8 s | 16 mm at f/2.8, ISO 3200, 15 s |
+| Role | the picture shown on this site | wider view; extra meteors; the hard case for alignment |
+| Sky stack | View 2, 02:42–04:04, 451 frames | segment A, 22:51–01:34, 602 frames |
+
+Both cameras go through the same steps. Numbers are given for whichever camera a step was measured on; the 16 mm Sony is the
+harder case for geometry and is used as the example there. More numbers: [Summary](summary.md).
 
 On a fixed tripod the stars move and the ground does not. So sky and ground are **two separate problems**: the sky is
 registered on the stars and stacked; the ground is stacked without any registration ([landscape page](landscape.md)).
 Meteors appear in single frames only and are rejected by the sky stack — they are extracted separately
 ([meteor page](meteors.md)) and come back as their own layer.
 
-The reference time of the Sony picture is 23:02 (Pleiades and Orion both in the frame). Every frame is resampled to where
-the stars were at that moment.
+Every frame is resampled to where the stars were at one reference time (for the Sony stack: 23:02).
 
 ## 2. Developing a RAW frame
 
@@ -221,7 +222,7 @@ the image is divided into a grid, each box is represented by the median of a sta
 the surface are rejected iteratively (they contain the Milky Way or nebulae), and a polynomial surface is fitted to the rest.
 
 Degrees 2, 3 and 4 were run. Degree 4 is the flattest and became the final version. Degree 2 is gentler on large nebulae
-but leaves a large-scale red sky glow, which showed up when compared with an Hα survey.
+but leaves a large-scale red sky glow, so it was not used.
 
 ![before / after background extraction](images/02_background.jpg)
 
@@ -258,27 +259,7 @@ aperture (r < 7 px).
 
 **Result.** Blue fraction in the ring 41 % → 13 %. Median star B/G and R/G = 1.00. Background, nebulae and luminance unchanged.
 
-## 14. Hα from the modified camera
-
-`ha_transfer.py`. The Nikon has its infrared-cut filter replaced and records the Hα line (656 nm); the Sony is stock and
-barely does. The Nikon's Hα is transferred onto the wide Sony picture:
-
-1. **Hα excess** in the Nikon stack: `Hα = R − c·G`, with `c = 0.966` the R/G ratio of stars (the continuum). Stars are
-   filled from their surroundings; a residual red horizon gradient is removed with a σ-clipped degree-3 surface.
-2. **Geometry**: mapped through the sky onto the Sony canvas. The two star chains differ by ~20 px on the Sony grid; a
-   smooth quadratic shift field measured by phase correlation (512 px tiles) brings it to ~1 px.
-3. **Scale**: `k = 0.350`, the flux ratio of the same stars in the two cameras.
-4. `Sony_R += gain · w · k · Hα`, with `w` the Nikon coverage feathered over 300 px. Gains ×1 (physical), ×2 and ×3 were
-   delivered; **×2 was chosen** for the final picture.
-
-The result was checked against two public Hα surveys (Finkbeiner 2003; SHASSA) — for validation only, no survey data is in
-the picture. Shapes and positions of the bright nebulae agree (log correlation 0.80 after calibration); details below 0.5°
-are weaker than in the surveys, and the background extraction keeps only about 12 % of the large-scale Hα.
-
-![Hα blend](images/03_halpha.jpg)
-![compared with Finkbeiner](images/07_halpha_vs_finkbeiner.jpg)
-
-## 15. Star reduction and the second background pass
+## 14. Star reduction and the second background pass
 
 **Star reduction** (`star_reduce.py`), on the stretched picture: background = two 5×5 median passes (removes stars, keeps
 nebulae); stars = image − background; the star part is grey-eroded (each star loses about 1 px of radius) and dimmed to 0.8;
@@ -288,15 +269,15 @@ only the star part is changed.
 
 1. Background model, automatic: remove stars with a median filter, medians of 96 px boxes, iteratively reject boxes above
    the smooth surface, normalised convolution of the rest → subtract per channel, add back one neutral level.
-2. Large-scale colour cast (orange toward the horizon, green/blue at the edges) removed separately; the Hα layer is used as
-   a mask so red nebulae are left alone.
+2. Large-scale colour cast (orange toward the horizon, green/blue at the edges) removed separately; red nebulae are
+   masked so they are left alone.
 3. One stronger star reduction (radius −2 px, brightness ×0.6, only real stars above 5 σ), star colour saturation to 60 %.
    Two passes produced worm-like texture in the background, so it stays at one.
 
 ![star reduction](images/04_star_reduce_zoom.jpg)
 ![version 1 vs 1.2](images/04b_v1_vs_v12.jpg)
 
-## 16. Stretch and export
+## 15. Stretch and export
 
 `export_look.py`. One stretch for all layers of a view:
 

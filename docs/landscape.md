@@ -79,7 +79,7 @@ Two smaller things:
   shoulder above 0.8. The snow stays clearly below white, which leaves room for the meteors and stars to be the brightest
   things in the picture.
 - Warm patches where floodlights hit the cliffs are pulled back to the brightness and colour of the rock around them.
-- The mountain layer of the modified Nikon is neutralised on the bright snow (the raw colour is purple).
+- The mountain layer of the modified Nikon D600 is neutralised on the bright snow (the raw colour is purple).
 
 ## 5. What was decided in Photoshop
 

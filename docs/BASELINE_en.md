@@ -71,18 +71,6 @@ geometry (3584×2560, cx 1791.5) and the full-size warp share the same top-left 
 underscore (`WZP09358`); the name patterns in `sky_stack.py --exclude` and `flat_model.py` accept both.
 Segment B (16.8 mm) uses `claude_sony/composite_16p8mm` and is usable to about 05:20 (dawn).
 
-## Two-camera blend: Nikon H-alpha onto the wide Sony sky (`ha_transfer.py`)
-
-The Nikon is H-alpha modified, the Sony is stock. The Sony stack gives the wide field; the Nikon's H-alpha excess
-(R − c·G, c = star continuum ≈ 0.97, stars filled from their surroundings, residual red horizon gradient removed
-by a sigma-clipped degree-3 surface) is mapped through the sky onto the Sony canvas and added to the Sony R:
-`Sony_R += gain · w · k · Ha` (k = Nikon→Sony star-flux ratio in G, w = Nikon coverage minus a 150 px edge, 300 px
-smoothstep). The two star chains differ by ~20 px on the Sony grid (lens models); a smooth quadratic shift field
-measured by phase correlation of the stars (512 px tiles, 2 iterations) brings it to ~1 px.
-Nikon View 2 covers ~57 % of Sony segment A. Versions: ×1, ×2, ×3, all with the Sony original's LOOK
-(`export_look.py --look-from`) so they are comparable; delivered with `deliver_look.py`.
-Run: `claude_sony/sky/run_sony_sky.sh`, then `claude_sony/sky/post_sony_ha.sh`.
-
 **Sony 16 mm needs `warp --refine`.** The first Sony A stack (v1, `sony_A_2251-0134_*`) is smeared: the Sony star
 chain and the 16 mm lens model leave 20–80 px between a frame and the reference an hour apart (worst at the left
 edge). `sky_stack.py refimage` makes a reference G image from 5 warped frames next to the reference; `warp

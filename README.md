@@ -5,8 +5,8 @@ Photoshop file with sky, meteors, meteor glow and landscape on separate layers.
 Everything is done in **32-bit float, linear data**, with one common stretch at the end; every step can be re-run on its own.
 **Photoshop is only opened at the very end**, on the finished layered file.
 
-- **Camera 1**: Sony A7C II + 16 mm, continuous 15 s frames (main wide view)
-- **Camera 2**: Nikon D600 (Hα-modified), supplies the red ionised-hydrogen nebulae
+- **Camera 1**: Nikon D600 (astro-modified), 35 mm at f/1.8, ISO 1600, 8 s frames — the picture shown here
+- **Camera 2**: Sony A7C II, 16 mm at f/2.8, ISO 3200, 15 s frames — wider view; its meteors are projected into the Nikon picture
 - This repository holds **code and small comparison images only**, no raw data.
 
 Website: <https://wang-zhiping.github.io/geminids-2025-processing/> · 中文说明: [README_zh.md](README_zh.md)
@@ -23,9 +23,8 @@ joined together they are not a real panorama.*
 
 | Folder | Content |
 |---|---|
-| `pipeline/` | Main scripts: preprocessing, alignment and stacking, colour calibration, background, Hα, star reduction, meteors |
+| `pipeline/` | Main scripts: preprocessing, alignment and stacking, colour calibration, background, star reduction, meteors |
 | `research/meteor_review/` | Meteor detection, manual review, comparison with MetDetPy, extraction and relocation |
-| `research/halpha_compare/` | Own Hα against public surveys (Finkbeiner 2003, SHASSA) |
 | `research/final_layers/` | Export of the final layers for Photoshop |
 | `landscape/` | Landscape: cutting out the mountains, joining two mountain stacks, compositing, layered PSD (steps in `landscape/README.md`, in Chinese) |
 | `docs/` | Website (GitHub Pages) and the English baseline description `docs/BASELINE_en.md` |
@@ -36,7 +35,7 @@ Install: `pip install -r requirements.txt` (Python 3.11).
 ## Pipeline
 
 ```
-RAW ─► 1 preprocess ─► 2 align + stack ─► 3 star colour + background ─► 4 Hα blend ─► 5 star reduction ─┐
+RAW ─► 1 preprocess ─► 2 align + stack ─► 3 star colour + background ─► 5 star reduction ─┐
                                                                                                        ├─► layered PSD
 RAW ─► 6 meteor detection ─► 7 review ─► 8 meteor extraction + projection ─────────────────────────────┤
 ground frames ─► stack ─► cut out the mountains ─► composite ────────────────────────────────────────────┘
@@ -47,7 +46,6 @@ ground frames ─► stack ─► cut out the mountains ─► composite ──�
 | 1 | Preprocess | hot-pixel table, flat (vignetting) model from the night sky itself, lens distortion calibration | `sky_stack.py`, `flat_model.py`, `sony_vignette.py`, `calibrate_lens.py` |
 | 2 | Align + stack | per-frame rotation matrix from star matching (celestial coordinates), Lanczos-4 resampling, 2nd-order background per frame, winsorized σ-clip weighted stack | `sky_stack.py` |
 | 3 | Star colour + background | white point from the median of 7919 stars; grid samples + 4th-order polynomial surface for the light-pollution gradient | `star_color.py`, `bg_extract.py` |
-| 4 | Hα blend | Nikon Hα projected into the Sony view, stellar continuum subtracted, scaled by the star flux ratio of the two cameras, added to R | `ha_transfer.py` |
 | 5 | Star reduction | background from two 5×5 medians, stars = image − background, grey erosion of the stars | `star_reduce.py` |
 | 6 | Meteor detection | frame difference + Hough lines + radiant geometry test + same-track test on neighbouring frames + kNN | `detect_meteors.py`, `research/meteor_review/` |
 | 7 | Review / cross-check | tick-box review page; the open-source YOLOv5 model MetDetPy as a second opinion | `sheet.py`, `cmp_metdet.py` |
@@ -61,12 +59,10 @@ ground frames ─► stack ─► cut out the mountains ─► composite ──�
 - Alignment: 3-D rotation per frame including lens distortion; frames without a solution are interpolated with the sidereal
   rotation (−15.041°/h), error 0.02–0.18°.
 - Star colour gains: R 1.458, G 1, B 0.821.
-- Hα: Nikon covers about 38 % of the Sony sky; continuum ratio c = 0.966, flux scale k = 0.350; the final picture uses Hα ×2.
 - Meteor detection on Geminids: precision 0.92, recall 0.99 (MetDetPy: 0.68 / 0.90); 77 of 88 new candidates confirmed by eye.
 - True-position meteor layer: 142 meteors (Sony 55 + Nikon 87). The two camera clocks differ by 3508 s.
 
 ![single frame vs stack](docs/images/01_single_vs_stack.jpg)
-![Hα blend](docs/images/03_halpha.jpg)
 ![meteors](docs/images/05_meteors.jpg)
 
 More comparison images and the reasoning behind each step are in [README_zh.md](README_zh.md) (Chinese) and
@@ -74,7 +70,8 @@ More comparison images and the reasoning behind each step are in [README_zh.md](
 
 ## Write-ups (also on the website)
 
-- [The sky pipeline, step by step](docs/pipeline.md): RAW development, vignetting, camera model, alignment, stacking, RL de-blue, Hα
+- [Summary in numbers](docs/summary.md): cameras, settings, total exposure time
+- [The sky pipeline, step by step](docs/pipeline.md): RAW development, vignetting, camera model, alignment, stacking, RL de-blue
 - [Meteors](docs/meteors.md): detection, cutting out, brightness curve, cleaning, glow
 - [Landscape and compositing](docs/landscape.md): ground stack, joining sky and mountains, tone
 - [Cutting out the mountains, and how to let an AI agent do it](docs/matting.md)
@@ -90,8 +87,6 @@ More comparison images and the reasoning behind each step are in [README_zh.md](
 
 ## Data sources
 
-- Finkbeiner, D. P. 2003, ApJS, 146, 407 — all-sky Hα map (via NASA LAMBDA)
-- Gaustad, J. E. et al. 2001, PASP, 113, 1326 — SHASSA (research / education use only; no survey data in this repository)
 - MetDetPy — open-source meteor detection (MPL-2.0); called, not included
 
 ## License
