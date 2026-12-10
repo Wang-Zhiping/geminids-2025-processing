@@ -9,5 +9,3 @@ cache/
 *.npy
 *.tif
 *.fits
-# local only (not published)
-landscape/
