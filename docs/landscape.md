@@ -1,8 +1,4 @@
-**English** · [中文](zh/landscape.md)
-
 # Landscape and compositing
-
-[← Home](index.md) · [Sky pipeline](pipeline.md) · [Meteors](meteors.md)
 
 This page describes how the mountains are stacked, cut out and joined to the sky, and which decisions about the look are made in code and which are left to Photoshop. The ground is averaged on the Bayer mosaic without registration, with winsorised σ-clipping. A smooth-surface model of the sky separates sky from snow; the mask is pulled in and feathered. The composite is an alpha-over of the ground on a sky in which the stars fade toward the horizon, a horizon glow is added and the diffuse sky light is prevented from getting darker toward the ridge. The check that decides whether the cut-out is accepted is numeric: the rim excess along the ridge, which fell from 3–6 levels (of 255) to at most 1 level. The colour grading of sky and ground is done by the author in Photoshop and is not algorithmic. Scripts are in `landscape/` and `pipeline/landscape_stack.py`; they are written for two specific pictures (hard-coded paths and canvas sizes).
 

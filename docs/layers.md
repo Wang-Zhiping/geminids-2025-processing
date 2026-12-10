@@ -1,8 +1,4 @@
-**English** · [中文](zh/layers.md)
-
 # Layered output: Photoshop only at the end
-
-[← Home](index.md)
 
 All earlier steps — stacking, cutting out the mountains, joining, applying the grading curves, compositing, splitting into layers, writing the PSD — are done by Python. The result is one layered PSD that opens as shown below; masks, curves or meteor strength can then be fine-tuned in Photoshop. This page states what each layer contains, the arithmetic by which the layers combine to the final picture and how that was checked (difference of the order of $$10^{-7}$$), how the sky under the meteors is obtained without inpainting, how the brightness of each meteor is set (peak brightness span of about 30× mapped onto a designed curve), and how the 16-bit and 32-bit files are stored. The colour grading itself is done by the author in Photoshop; the scripts only reproduce and split it.
 

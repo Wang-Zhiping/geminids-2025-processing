@@ -1,8 +1,4 @@
-**English** · [中文](zh/meteors.md)
-
 # Meteors: finding them, cutting them out, making them look right
-
-[← Home](index.md) · [Sky pipeline](pipeline.md) · [Landscape and compositing](landscape.md)
 
 The sky stack rejects meteors on purpose; they come back as a separate layer on black, added on top of the sky (Linear Dodge). This page describes the path of a meteor from detection to the final layer. A frame-difference detector with a line search produced 891 candidates in the two cameras. Two geometric tests (distance of the track's great circle from the Geminid radiant; continuation of the same track in neighbouring frames) and a distance-weighted 5-nearest-neighbour classifier on 12 features, built on 113 labelled candidates, reduced the 778 unlabelled ones to 88, of which a person confirmed 77 on a review page. Each confirmed meteor is extracted as its frame minus the median of star-registered neighbouring frames, resampled to its position relative to the stars, scaled as a whole so that its peak follows a designed brightness curve, reduced to a thin core along its axis, and given a glow built from four Gaussians. The page states each algorithm with its parameters as they are set in the code, the figures that were measured, and what was not measured. It also records what did **not** work.
 

@@ -1,8 +1,21 @@
-**English** · [中文](zh/index.md)
+---
+title: Geminids 2025 — sky, meteors and mountains
+---
 
-# Geminids 2025 — sky, meteors and mountains
-
-*From RAW frames to a layered Photoshop file, in Python.*
+<div class="hero">
+<div class="eyebrow">Geminid meteor shower · 13/14 December 2025</div>
+<h1>Seventy-seven meteors, one night, no tracking mount</h1>
+<p class="intro">Two cameras on fixed tripods under the Jungfrau. Sky, meteors and mountains processed separately in Python, from RAW frames to a layered Photoshop file.</p>
+<p class="meta">Nikon D600 (astro-modified) + 35 mm f/1.8 · Sony A7C II + 16 mm f/2.8 · code written with an AI coding agent</p>
+<div class="hero-stats">
+<div class="hero-stat"><b>4713</b><span>frames from two cameras</span></div>
+<div class="hero-stat"><b>14 <small>h</small> 07 <small>min</small></b><span>shutter open in total</span></div>
+<div class="hero-stat"><b>77</b><span>meteors in the picture</span></div>
+<div class="hero-stat"><b>451</b><span>sky frames stacked, 1 h</span></div>
+<div class="hero-stat"><b>0.16 <small>px</small></b><span>star alignment error (median)</span></div>
+<div class="hero-stat"><b>0</b><span>dark frames, flat frames or targets</span></div>
+</div>
+</div>
 
 On the night of 13/14 December 2025 two cameras on fixed tripods, without a tracking mount, recorded 4713 frames
 (14 h 07 min of exposure) of the Geminid meteor shower. This site documents the complete processing chain that turns those
@@ -20,9 +33,11 @@ Photoshop and is not part of the pipeline.
 *Nikon view: 77 meteors over mountains taken by the Nikon itself. Sky, meteors and landscape were processed
 separately and composited.*
 
+<div class="toc" markdown="1">
 Contents of this page: [1. Cameras and frames](#1-cameras-and-frames) · [2. Exposure in numbers](#2-exposure-in-numbers) · [3. The pipeline at a glance](#3-the-pipeline-at-a-glance) ·
 [4. Parameters](#4-parameters) · [5. How each claim was checked](#5-how-each-claim-was-checked) · [6. What kind of picture this is](#6-what-kind-of-picture-this-is) ·
 [7. Detailed pages and code](#7-detailed-pages-and-code)
+</div>
 
 ## 1. Cameras and frames
 

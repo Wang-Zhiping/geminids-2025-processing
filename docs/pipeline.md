@@ -1,8 +1,4 @@
-**English** · [中文](zh/pipeline.md)
-
 # The sky pipeline, step by step
-
-[← Home](index.md) · next: [Meteors](meteors.md) · [Landscape and compositing](landscape.md)
 
 This page follows a sequence of fixed-tripod RAW frames until it is one registered, calibrated sky stack. For each
 step it says what goes wrong without it, how it is done (with the model written out as equations), the exact settings

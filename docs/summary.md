@@ -1,8 +1,4 @@
-**English** · [中文](zh/summary.md)
-
 # Summary in numbers
-
-[← Home](index.md) · [Sky pipeline](pipeline.md) · [Meteors](meteors.md) · [Landscape and compositing](landscape.md)
 
 Geminid meteor shower, night of 13/14 December 2025. Two cameras on fixed tripods, no tracking mount.
 All numbers below are read from the frames' EXIF data and the stack logs.

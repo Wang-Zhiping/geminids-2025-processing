@@ -1,8 +1,4 @@
-**English** · [中文](zh/matting.md)
-
 # Cutting out the mountains, and how to let an agent do it
-
-[← Home](index.md)
 
 This page has two parts. Sections 1–3 describe how the mountains are separated from the sky of the landscape photo: seeded region growing from the top of the frame through low-gradient pixels, constrained by a smooth-surface model of the sky brightness that is refitted as the region grows; a final growth step that carries the cut line up to the rock; and a mask that is pulled in and feathered in the composite. The result is checked with a number, the rim excess along the ridge, which fell from 3–6 levels (of 255) to at most 1 level. Section 4 gives seven working principles for handing this job to an AI coding agent instead of tracing the ridge by hand in Photoshop; each principle comes with its reason and the concrete check that enforces it. Scripts are in `landscape/`.
 
