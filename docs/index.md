@@ -12,21 +12,17 @@ everything is processed in Python. **Photoshop is only opened at the very end.**
 *Nikon view: 77 meteors over two mountain stacks taken by the Nikon itself. The two stacks face different directions;
 joined together they are not a real panorama.*
 
-## What is in here
+## Read
 
-| Part | Content | Read |
-|---|---|---|
-| Sky | preprocessing, alignment and stacking, star colour, background, Hα blend, star reduction | [repository README](https://github.com/Wang-Zhiping/geminids-2025-processing) |
-| Meteors | detection, review, extraction, projection into the other camera's view, de-duplication | same |
-| Landscape | cutting out the mountains, joining two stacks, compositing | [Cutting out the mountains](matting.md) |
-| Output | sky / meteors / glow / ground as layers of one PSD | [Layered output](layers.md) |
+| Page | What it covers |
+|---|---|
+| **[The sky pipeline, step by step](pipeline.md)** | RAW development, hot pixels, vignetting from the night sky itself, the camera model, lens calibration from the stars, alignment, stacking, colour, background, Richardson–Lucy against blue star rings, Hα, star reduction |
+| **[Meteors](meteors.md)** | detection and review, how a meteor is cut out of its frame, the brightness curve, cleaning each trail, the glow — and what did not work |
+| **[Landscape and compositing](landscape.md)** | stacking the ground, cutting out the mountains, joining them to the sky (fading stars, horizon glow), tone of the mountains, what was left to Photoshop |
+| **[Cutting out the mountains, and how to let an agent do it](matting.md)** | the segmentation in detail, where white edges come from, and how to make an AI agent find and fix them itself |
+| **[Layered output](layers.md)** | what the delivered PSD contains; Photoshop only at the very end |
 
-## Two write-ups
-
-- **[Cutting out the mountains, and how to let an agent do it](matting.md)** — separating snow from a sky of the same
-  brightness, where white edges come from, and how to make an AI agent find and fix them itself.
-- **[Layered output: Photoshop only at the end](layers.md)** — what the delivered PSD contains, how sky and meteors are kept
-  apart, and how the brightness curve of the meteors was chosen.
+Code: [github.com/Wang-Zhiping/geminids-2025-processing](https://github.com/Wang-Zhiping/geminids-2025-processing)
 
 ## Honest notes
 

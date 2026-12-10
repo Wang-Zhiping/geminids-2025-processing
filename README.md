@@ -69,8 +69,11 @@ ground frames ─► stack ─► cut out the mountains ─► composite ──�
 More comparison images and the reasoning behind each step are in [README_zh.md](README_zh.md) (Chinese) and
 [docs/BASELINE_en.md](docs/BASELINE_en.md).
 
-## Two write-ups
+## Write-ups (also on the website)
 
+- [The sky pipeline, step by step](docs/pipeline.md): RAW development, vignetting, camera model, alignment, stacking, RL de-blue, Hα
+- [Meteors](docs/meteors.md): detection, cutting out, brightness curve, cleaning, glow
+- [Landscape and compositing](docs/landscape.md): ground stack, joining sky and mountains, tone
 - [Cutting out the mountains, and how to let an AI agent do it](docs/matting.md)
 - [The layered output: Photoshop only at the end](docs/layers.md)
 
