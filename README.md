@@ -89,7 +89,10 @@ More comparison images and the reasoning behind each step are in [README_zh.md](
 
 ## Data sources
 
-- MetDetPy — open-source meteor detection (MPL-2.0); called, not included
+- [MetDetPy](https://github.com/LilacMeteorObservatory/MetDetPy) by LilacMeteorObservatory - open-source meteor detection
+  (MPL-2.0), used only as a second opinion; called, not included. Only its JSON output is read by
+  `research/meteor_review/cmp_metdet.py`. The exact MetDetPy version used was not recorded. The comparison is on this one
+  night with a hand-chosen hit rule, so it is not a general benchmark of MetDetPy.
 
 ## License
 

@@ -205,7 +205,7 @@ $$\text{精确率} = \frac{TP}{TP + FP}, \qquad \text{召回率} = \frac{TP}{TP 
 
 对于本站展示的这张图:另有 89 颗流星落在 Nikon 的视野内,48 颗已经在图里,9 颗离已有的流星太近,新增 32 颗。加上已有图层中的 45 颗,共 77 颗。
 
-**与 MetDetPy 交叉核对**(开源的 YOLOv5 检测器,只是调用,未包含在本仓库中)。`research/meteor_review/cmp_metdet.py` 逐帧比较。真值为:辐射点偏离量小于 3° 的已知流星,加上在审核页上确认的新候选。"本方法"在一帧通过辐射点规则且得分 ≥ 0.5 时接受它。MetDetPy 只要有一个类别为流星的检测框包含亮条的中点(余量 50 px)就算命中。
+**与 [MetDetPy](https://github.com/LilacMeteorObservatory/MetDetPy) 交叉核对**(LilacMeteorObservatory 开源的 YOLOv5 检测器,MPL-2.0;只是调用,未包含在本仓库中,只读取它输出的 JSON;当时所用的具体版本没有记录)。这只是在一个夜晚、用人工选定的命中规则做的比较,不是对 MetDetPy 的通用评测。`research/meteor_review/cmp_metdet.py` 逐帧比较。真值为:辐射点偏离量小于 3° 的已知流星,加上在审核页上确认的新候选。"本方法"在一帧通过辐射点规则且得分 ≥ 0.5 时接受它。MetDetPy 只要有一个类别为流星的检测框包含亮条的中点(余量 50 px)就算命中。
 
 | | 精确率 | 召回率 |
 |---|---|---|

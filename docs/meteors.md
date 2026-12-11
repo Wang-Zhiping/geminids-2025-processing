@@ -203,7 +203,7 @@ After that, three further selections, each by a stated rule rather than by taste
 
 For the picture shown on this site: 89 additional meteors fell inside the Nikon view, 48 were already there, 9 were too close to an existing one, 32 were added. With the 45 of the existing layer that gives 77 in total.
 
-**Cross-check with MetDetPy** (open-source YOLOv5 detector, called but not included). `research/meteor_review/cmp_metdet.py` compares frame by frame. The truth is: known meteors with a radiant miss below 3°, plus the new candidates confirmed on the review page. "This method" accepts a frame if it passes the radiant rule and has a score ≥ 0.5. MetDetPy counts as a hit if one of its boxes of class meteor contains the midpoint of the streak (margin 50 px).
+**Cross-check with [MetDetPy](https://github.com/LilacMeteorObservatory/MetDetPy)** (open-source YOLOv5 detector by LilacMeteorObservatory, MPL-2.0; called but not included, only its JSON output is read; the exact version used was not recorded). This is a comparison on one night with a hand-chosen hit rule, not a general benchmark of MetDetPy. `research/meteor_review/cmp_metdet.py` compares frame by frame. The truth is: known meteors with a radiant miss below 3°, plus the new candidates confirmed on the review page. "This method" accepts a frame if it passes the radiant rule and has a score ≥ 0.5. MetDetPy counts as a hit if one of its boxes of class meteor contains the midpoint of the streak (margin 50 px).
 
 | | precision | recall |
 |---|---|---|
