@@ -11,7 +11,7 @@ a{color:var(--accent);text-decoration:none}
 a:hover{color:var(--accent-hover);text-decoration:underline}
 
 .top-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.top-nav-inner{max-width:1000px;margin:0 auto;padding:0 16px;height:52px;display:flex;align-items:center;gap:2px;overflow-x:auto}
+.top-nav-inner{max-width:1240px;margin:0 auto;padding:0 16px;height:52px;display:flex;align-items:center;gap:2px;overflow-x:auto}
 .brand{margin-right:auto;padding:8px 4px;font-weight:800;letter-spacing:-.01em;color:var(--heading);white-space:nowrap}
 .brand:hover{color:var(--accent);text-decoration:none}
 .nav-link{padding:7px 11px;border-radius:8px;font-weight:600;font-size:.93rem;white-space:nowrap}
@@ -24,7 +24,8 @@ a:hover{color:var(--accent-hover);text-decoration:underline}
 .lang-switch a.on{border-color:var(--night);background:var(--night);color:#fff}
 @media (prefers-color-scheme:dark){.lang-switch a.on{color:#0f1419}}
 
-.post{max-width:880px;margin:24px auto 0;padding:34px 44px 40px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.post{max-width:1240px;margin:24px auto 0;padding:40px 56px 48px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+@media (max-width:1280px){.post{margin:24px 16px 0}}
 @media (max-width:920px){.post{margin:0;border:0;border-radius:0;padding:22px 18px 32px}}
 .eyebrow,.eyebrow a{color:var(--night);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .post h1{margin:.35rem 0 1rem;color:var(--heading);font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);font-weight:700;line-height:1.2;letter-spacing:.005em}
@@ -58,4 +59,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
 .hero-stat span{display:block;margin-top:4px;color:var(--muted);font-size:.82rem;line-height:1.35}
 @media (max-width:620px){.hero-stats{grid-template-columns:repeat(2,1fr)}.hero-stat b{font-size:1.6rem}}
 .toc{margin:1.4rem 0;padding:12px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-soft);font-size:.92rem}
-.foot{max-width:880px;margin:18px auto 40px;padding:0 20px;color:var(--muted);font-size:.84rem;text-align:center}
+.foot{max-width:1240px;margin:18px auto 40px;padding:0 20px;color:var(--muted);font-size:.84rem;text-align:center}
+
+/* Wide screens: wider card (1240 px), slightly larger text, key figures in one row */
+@media (min-width:1280px){body{font-size:17px}.post p,.post li{font-size:1.03rem}.hero-stats{grid-template-columns:repeat(6,1fr)}.hero .intro{max-width:none}}
