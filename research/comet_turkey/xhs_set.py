@@ -41,7 +41,7 @@ for i, x in enumerate((70, 930)):
     src = cam if i == 0 else fin; im.paste(Image.fromarray(fit(src, pw, ph)), (x, y))
 d.text((70, y + ph + 30), "单张", font=font(44, True), fill=GOLD); d.text((930, y + ph + 30), "成片", font=font(44, True), fill=GOLD)
 lines = ["93% 的亏凸月刚从身后升起，天空被照成灰蓝色，", "地面也被月光照亮——单张里几乎看不清彗尾。",
-         "彗星就在西边低空，离山脊越来越近。", "成片保留了月光下天空和地面的亮度关系，", "彗尾来自 35mm 的 35 张叠加，才能从月光里拉出来。"]
+         "彗星就在西边低空，离山脊越来越近。", "成片的地面按相机直出的亮度还原，", "彗尾来自 35mm 的 35 张叠加，才能从月光里拉出来。"]
 for k, t in enumerate(lines): d.text((80, y + ph + 130 + k * 66), t, font=font(42), fill=WHITE)
 save(im, "02_那晚有多亮_单张vs成片.jpg")
 
