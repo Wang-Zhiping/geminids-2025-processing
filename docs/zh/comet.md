@@ -1,6 +1,6 @@
 # 赤道仪上的彗星：土耳其的 C/2023 A3
 
-这一页讲同一套代码怎样用在另一种夜晚：2024 年 10 月 19 日，土耳其安塔利亚附近，紫金山–阿特拉斯彗星（C/2023 A3）。Sony A7C II 架在小赤道仪上，35mm f/1.4 和 50mm f/1.8，身后是 93 % 的月亮。成品是一张竖幅照片，星空、彗星、天光、地景各在一层。脚本在 `research/comet_turkey/`，是为这一晚写的（路径和帧名是参数或文件开头的常量），和 `landscape/` 一样，应当看作范例而不是通用工具。
+这一页讲同一个仓库里的第二个项目，另一种夜晚：2024 年 10 月 19 日，土耳其安塔利亚附近，紫金山–阿特拉斯彗星（C/2023 A3）。Sony A7C II 架在小赤道仪上，35mm f/1.4 和 50mm f/1.8，身后是 93 % 的月亮。成品是一张竖幅照片，星空、彗星、天光、地景各在一层。脚本在 `research/comet_turkey/`，是为这一晚写的（路径和帧名是参数或文件开头的常量），和 `landscape/` 一样，应当看作范例而不是通用工具。它**不是**把双子座流星雨的流程原样跑在新数据上：大部分代码是新写的，共用了哪些见第 9 节。
 
 ![成片](../images/21_comet_final.jpg)
 
@@ -95,3 +95,21 @@ osascript -e 'with timeout of 1800 seconds' \
 `step.jsx` 是 ExtendScript：打开新图层的 TIFF，`activeLayer.duplicate(doc, ElementPlacement.PLACEATBEGINNING)`，移到被替换图层的上方，设好混合模式，隐藏旧图层，然后用 `doc.saveAs(new File(...), PhotoshopSaveOptions, false)` 存成**新**文件名，再导出一份拼合的副本用来生成 JPG、PNG 和 HDR。调整图层和图层蒙版通过 Action Manager（`executeAction`）建立。脚本最后返回可见图层及其不透明度的列表，agent 读回来确认状态。
 
 从错误里得到的几条规矩：绝不对作者的文件执行 `save()`；动手前先按文件名确认当前文档是哪一个；插入图层后要检查剪贴关系（剪贴在地景上的调整图层）是否还和原来一样——有一次把新图层插在两者之间，导出的图里地景消失了；1.5 GB 的文件存到移动硬盘要几分钟，要等它存完，不要以为它卡死了。
+
+## 9. 和双子座流星雨的流程共用了什么，新写了什么
+
+两个项目在同一个仓库里，遵守同样的规矩（线性浮点直到最后一次拉伸、用数字验收、图层能精确还原、另存新文件名而不覆盖），但不是同一个程序。
+
+| | 双子座 2025 | 彗星 2024 |
+|---|---|---|
+| 支架 | 固定三脚架：天在转，地不动 | 赤道仪：星星不动，地面漂移，彗星移动 |
+| 星空配准 | 相机模型、镜头标定、旋转链（`pipeline/sky_stack.py warp`） | 星点列表的相似变换；天体测量解算（`pipeline/solve_sky.py`，新写） |
+| 额外的对齐 | 无 | 按彗星（星历）和按地面（ORB） |
+| 平场 | `pipeline/flat_model.py` | `flat_tracked.py`、`ellip_vignette.py`（同一个径向模型，新代码） |
+| 图层 | 星空、流星、辉光、地景 | 星空、彗星（尘埃 / 离子）、天光、地景 |
+
+**直接导入、没有改动的流星雨代码：** RAW 显影（`pipeline/sky_stack.develop`：热像素、去马赛克、相机色彩 → 线性 sRGB），读取 Bayer 马赛克（`pipeline/landscape_stack.raw_info`、`read_cfa`），写 32 位图层 TIFF（`landscape/f32tiff.py`），以及 HDR 导出（`landscape/export_hdr_heic.py`）。
+
+**方法相同、代码重写的：** 加权 σ 裁剪叠加，叠加前逐帧拟合背景，暗角模型，arcsinh 拉伸和图层算式 $$f(S + C) - f(S)$$，抠图时防亮边的规则（见[抠图页](matting.md)），agent 看 100 % 小图审稿。
+
+**为彗星新写的：** `pipeline/solve_sky.py` 和 `research/comet_turkey/` 里的全部内容——34 个 Python 脚本，其中 4 个导入了流星雨的代码。流星雨流程的文件一个也没有改。

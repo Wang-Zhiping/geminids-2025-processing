@@ -154,7 +154,7 @@ title: 双子座流星雨 2025
 | **[地景与合成](landscape.md)** | 地景堆栈、与天空衔接、地平线辉光、影调 |
 | **[抠出山体，以及怎样让 agent 来做](matting.md)** | 分割的细节、白边从哪里来、怎样让 AI agent 自己发现并修掉 |
 | **[分层输出](layers.md)** | 交付的 PSD 里有什么 |
-| **[赤道仪上的彗星](comet.md)** | 同一套代码用在 C/2023 A3 彗星上（土耳其，2024）：同一批照片的三种对齐、彗星分层、清理星空层、让 agent 操作 Photoshop |
+| **[赤道仪上的彗星](comet.md)** | 第二个项目，C/2023 A3 彗星（土耳其，2024），共用 RAW 显影和分层约定，大部分代码是新写的：同一批照片的三种对齐、彗星分层、清理星空层、让 agent 操作 Photoshop |
 | [数字总结](summary.md) | 第 1–2 节的表格单独成页 |
 
 代码：[github.com/Wang-Zhiping/geminids-2025-processing](https://github.com/Wang-Zhiping/geminids-2025-processing)。仓库只有代码和小幅示意图，没有原始数据。

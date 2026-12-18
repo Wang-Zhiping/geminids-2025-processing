@@ -1,6 +1,6 @@
 # A comet on a tracking mount: C/2023 A3 over Turkey
 
-This page describes how the same code base was applied to a different kind of night: comet C/2023 A3 (Tsuchinshan–ATLAS) on 19 October 2024 near Antalya, Sony A7C II on a small equatorial mount, 35 mm f/1.4 and 50 mm f/1.8, a 93 % moon behind the camera. The result is one upright picture with the stars, the comet, the sky glow and the ground on separate layers. Scripts are in `research/comet_turkey/`; they are written for this night (paths and frame names are arguments or constants at the top) and are meant as a pattern, as `landscape/` is.
+This page describes a second project in the same repository, a different kind of night: comet C/2023 A3 (Tsuchinshan–ATLAS) on 19 October 2024 near Antalya, Sony A7C II on a small equatorial mount, 35 mm f/1.4 and 50 mm f/1.8, a 93 % moon behind the camera. The result is one upright picture with the stars, the comet, the sky glow and the ground on separate layers. Scripts are in `research/comet_turkey/`; they are written for this night (paths and frame names are arguments or constants at the top) and are meant as a pattern, as `landscape/` is. It is **not** the Geminids pipeline run on new data: most of the code is new, and section 9 lists what is shared.
 
 ![Final picture](images/21_comet_final.jpg)
 
@@ -95,3 +95,21 @@ osascript -e 'with timeout of 1800 seconds' \
 `step.jsx` is ExtendScript: open the new layer's TIFF, `activeLayer.duplicate(doc, ElementPlacement.PLACEATBEGINNING)`, move it above the layer it replaces, set the blend mode, hide the old layer, then `doc.saveAs(new File(...), PhotoshopSaveOptions, false)` under a **new** name and export a flattened copy for JPG, PNG and HDR. Adjustment layers and layer masks are made through the Action Manager (`executeAction`). The script returns the list of visible layers with their opacities, which the agent reads back to confirm the state.
 
 Rules that came out of mistakes: never `save()` over the author's file; check which document is active by name before acting; after inserting a layer, check that clipping relations (an adjustment layer clipped to the ground) are still as they were — inserting a layer between the two once made the ground disappear from the export; and wait for a save of a 1.5 GB file to finish (several minutes on a USB disk) instead of assuming it hung.
+
+## 9. What is shared with the Geminids pipeline, and what is new
+
+The two projects are in one repository and follow the same rules (linear float until one stretch at the end, numeric checks, layers recombining exactly, new file names instead of overwriting), but they are not one program.
+
+| | Geminids 2025 | Comet 2024 |
+|---|---|---|
+| Mount | fixed tripod: the sky turns, the ground stands | tracking mount: the stars stand, the ground drifts, the comet moves |
+| Registration of the sky | camera model, lens calibration, rotation chain (`pipeline/sky_stack.py warp`) | similarity transform from star lists; plate solution (`pipeline/solve_sky.py`, new) |
+| Extra alignment | none | on the comet (ephemeris) and on the ground (ORB) |
+| Flat | `pipeline/flat_model.py` | `flat_tracked.py`, `ellip_vignette.py` (same radial model, new code) |
+| Layers | sky, meteors, glow, ground | stars, comet (dust / ion), glow, ground |
+
+**Imported unchanged from the Geminids code:** RAW development (`pipeline/sky_stack.develop`: hot pixels, demosaic, camera → linear sRGB), reading the Bayer mosaic (`pipeline/landscape_stack.raw_info`, `read_cfa`), writing 32-bit layer TIFFs (`landscape/f32tiff.py`), and the HDR export (`landscape/export_hdr_heic.py`).
+
+**Reused as a method, written again:** the weighted σ-clipped stack, per-frame background fit before stacking, the vignetting model, the arcsinh stretch and the layer arithmetic $$f(S + C) - f(S)$$, the bright-rim rule of the cut-out ([cut-out page](matting.md)), the agent review of 100 % tiles.
+
+**New for the comet:** `pipeline/solve_sky.py` and everything in `research/comet_turkey/` — 34 Python scripts, of which 4 import from the Geminids code. No file of the Geminids pipeline was changed.

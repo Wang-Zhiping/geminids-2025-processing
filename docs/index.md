@@ -171,7 +171,7 @@ Each step is described in detail, with its settings and checks, on the page link
 | **[Landscape and compositing](landscape.md)** | ground stack, joining to the sky, horizon glow, tone |
 | **[Cutting out the mountains, and how to let an agent do it](matting.md)** | segmentation in detail, where white edges come from, how an AI agent can find and fix them |
 | **[Layered output](layers.md)** | what the delivered PSD contains |
-| **[A comet on a tracking mount](comet.md)** | the same code on comet C/2023 A3 (Turkey, 2024): three alignments of one set of frames, comet layers, cleaning the star layer, driving Photoshop from the agent |
+| **[A comet on a tracking mount](comet.md)** | a second project, comet C/2023 A3 (Turkey, 2024), sharing the RAW development and the layer conventions; mostly new code: three alignments of one set of frames, comet layers, cleaning the star layer, driving Photoshop from the agent |
 | [Summary in numbers](summary.md) | the tables of sections 1–2 on one page |
 
 Code: [github.com/Wang-Zhiping/geminids-2025-processing](https://github.com/Wang-Zhiping/geminids-2025-processing).
