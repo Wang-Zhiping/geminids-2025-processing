@@ -46,7 +46,7 @@ The ephemeris is computed offline from osculating elements; the absolute positio
 
 The stretch is $$f(x) = \operatorname{arcsinh}\big((x + (1 - s)n) / (k n)\big) / \operatorname{arcsinh}\big((t + (1 - s)n) / (k n)\big)$$ with the sky noise $$n$$, $$k = 3$$, $$s = 0.3$$ and the white point $$t$$. 32-bit TIFFs hold sRGB-decoded values (additive layers as decoded differences), 16-bit TIFFs display values.
 
-*35 mm comet in the 50 mm picture.* `combine_35_50.py` resamples one focal length into the other through the two plate solutions. The 50 mm comet stack had a thin place 150–350 px behind the head (peak 0.23 → 0.17, width about 50 px against 65 px at 35 mm; the cause, probably an over-subtracted background, was not established), so the final picture uses the 35 mm comet: head within 1 px of the 50 mm position, tail axes agreeing along 1600 px.
+*35 mm comet in the 50 mm picture.* `combine_35_50.py` resamples one focal length into the other through the two plate solutions. The 50 mm comet stack had a thin place 150–350 px behind the head (peak 0.23 → 0.17, width about 50 px against 65 px at 35 mm; the cause was not established from the data; during the 50 mm series the head stood only about 1–3.5° above the ridge, and the author reports dew on the lens), so the final picture uses the 35 mm comet: head within 1 px of the 50 mm position, tail axes agreeing along 1600 px.
 
 ## 4. Cleaning the star layer
 
