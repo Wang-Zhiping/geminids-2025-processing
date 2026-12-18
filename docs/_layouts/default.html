@@ -21,11 +21,11 @@
   <div class="top-nav-inner">
     <a class="brand" href="{{ base | relative_url }}">Geminids 2025</a>
     {%- if zh -%}
-    {%- assign labels = "流程|流星|地景|抠图|分层|数字" | split: "|" -%}
+    {%- assign labels = "流程|流星|地景|抠图|分层|彗星|数字" | split: "|" -%}
     {%- else -%}
-    {%- assign labels = "Pipeline|Meteors|Landscape|Cut-out|Layers|Numbers" | split: "|" -%}
+    {%- assign labels = "Pipeline|Meteors|Landscape|Cut-out|Layers|Comet|Numbers" | split: "|" -%}
     {%- endif -%}
-    {%- assign pages = "pipeline|meteors|landscape|matting|layers|summary" | split: "|" -%}
+    {%- assign pages = "pipeline|meteors|landscape|matting|layers|comet|summary" | split: "|" -%}
     {%- for p in pages -%}
     {%- assign u = base | append: p | append: '.html' -%}
     <a class="nav-link{% if page.url == u %} active{% endif %}" href="{{ u | relative_url }}">{{ labels[forloop.index0] }}</a>

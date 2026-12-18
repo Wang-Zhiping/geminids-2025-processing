@@ -1,0 +1,11 @@
+#!/bin/zsh
+# 50mm again with the tree-smear fill and the edge crop (the first 50mm v1 was made before them, never delivered)
+export OMP_NUM_THREADS=3 OPENCV_FOR_THREADS_NUM=3 VECLIB_MAXIMUM_THREADS=3
+P=python
+cd /Volumes/DATA/code/astro-sky-processing/research/comet_turkey
+O="/Volumes/My Passport 1/turkey2024/work"; D="/Volumes/My Passport 1/turkey2024/交付"; F=/Volumes/DATA/turkey2024_tmp; R="/Volumes/My Passport 1/turkey2024/raw_a7c2/10641020"
+while pgrep -f "run_psd_chain.sh$|run_psd_chain.sh " >/dev/null || pgrep -xf "/bin/zsh ./run_psd_chain.sh" >/dev/null; do sleep 15; done
+rm -rf "$D/土耳其_50mm_v1"
+date; $P comet_layers_psd.py "$O" b50c $F/b50_frames WZP02600 "$D/土耳其_50mm_v1" --anti 0.97 -0.23 --dust-spot 5176 1296 260 --title "土耳其 50mm 去云48张"
+$P compare_to_camera.py "$D/土耳其_50mm_v1/最终合成_16bit.tif" "$R/WZP02600.ARW" "$O/b50c" 1595.3 930.6 2>/dev/null || true
+date; echo DONE50
