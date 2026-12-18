@@ -112,4 +112,4 @@ The two projects are in one repository and follow the same rules (linear float u
 
 **Reused as a method, written again:** the weighted σ-clipped stack, per-frame background fit before stacking, the vignetting model, the arcsinh stretch and the layer arithmetic $$f(S + C) - f(S)$$, the bright-rim rule of the cut-out ([cut-out page](matting.md)), the agent review of 100 % tiles.
 
-**New for the comet:** `pipeline/solve_sky.py` and everything in `research/comet_turkey/` — 34 Python scripts, of which 4 import from the Geminids code. No file of the Geminids pipeline was changed.
+**New for the comet:** `pipeline/solve_sky.py` and everything in `research/comet_turkey/` — 34 Python scripts, of which 5 import from the Geminids code. No file of the Geminids pipeline was changed.

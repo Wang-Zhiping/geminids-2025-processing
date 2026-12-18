@@ -112,4 +112,4 @@ osascript -e 'with timeout of 1800 seconds' \
 
 **方法相同、代码重写的：** 加权 σ 裁剪叠加，叠加前逐帧拟合背景，暗角模型，arcsinh 拉伸和图层算式 $$f(S + C) - f(S)$$，抠图时防亮边的规则（见[抠图页](matting.md)），agent 看 100 % 小图审稿。
 
-**为彗星新写的：** `pipeline/solve_sky.py` 和 `research/comet_turkey/` 里的全部内容——34 个 Python 脚本，其中 4 个导入了流星雨的代码。流星雨流程的文件一个也没有改。
+**为彗星新写的：** `pipeline/solve_sky.py` 和 `research/comet_turkey/` 里的全部内容——34 个 Python 脚本，其中 5 个导入了流星雨的代码。流星雨流程的文件一个也没有改。
