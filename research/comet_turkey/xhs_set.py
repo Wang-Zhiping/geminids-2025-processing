@@ -129,7 +129,7 @@ com = np.clip(1.18 * c35, 0, 1); gr_ = tifffile.imread(DL + "土耳其_50mm_v10/
 com = com * (1 - gr_); comv = np.clip(2.5 * com, 0, 1)   # under the ground hidden as in the final; shown 2.5x brighter
 im = Image.fromarray(u8(cv2.resize(comv[hy - 2600:hy + 600, hx - 1000:hx + 1400], (W, H), interpolation=cv2.INTER_AREA)))
 d = ImageDraw.Draw(im); title(d, "彗星层（黑底）", "星星和天空去掉后，只剩彗星本身（提亮显示）")
-text_lines(d, H - 230, ["彗星在动，星星也在动，所以彗星要按彗头单独对齐叠加。"], 40)
+text_lines(d, H - 260, ["彗星相对星星每小时挪 9 角分，所以同一批照片要叠两遍：", "一遍按星星对齐，一遍跟着彗星走。"], 40)
 save(im, "08_彗星层_黑底.jpg")
 
 # ---- 09 layers
